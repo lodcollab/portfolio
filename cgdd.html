@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>État de l'environnement en France — Elodie Hu</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --gray-client: #D9D9D9;
+      --white: #ffffff;
+      --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --nav-h: 80px;
+      --pad: 48px;
+      --marge: 8.35%;
+      --gap: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px var(--pad);
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .nav-links { display: flex; gap: 58px; list-style: none; }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--black);
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--black);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--black);
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--white);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 32px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ══════════════════════════════════════
+       PAGE PROJET
+       Tout le contenu tient dans une colonne
+       de 83,3 % centrée.
+    ══════════════════════════════════════ */
+    .proj {
+      padding: calc(var(--nav-h) + 32px) var(--marge) 0;
+    }
+
+    .proj > * + * { margin-top: var(--gap); }
+
+    /* ── En-tête : image d'ouverture puis titre et texte ── */
+    .proj-cover img { width: 100%; height: auto; display: block; }
+
+    .proj-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 24px !important;
+      margin-bottom: 96px;
+    }
+
+    .proj-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .proj-client {
+      font-size: 15px;
+      font-weight: 400;
+      color: #555;
+    }
+
+    .proj-intro {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #444;
+      margin-bottom: 14px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .tag-magenta { color: #F45AD5; }
+    .tag-cyan    { color: #5BC9F2; }
+    .tag-green   { color: #6BF56B; }
+
+    /* ── Grilles de médias ── */
+    .row-2, .row-3 { display: grid; gap: var(--gap); }
+    .row-2 { grid-template-columns: repeat(2, 1fr); }
+    .row-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .cell {
+      width: 100%;
+      background: var(--gray-client);
+      overflow: hidden;
+    }
+    .cell-16-9  { aspect-ratio: 16 / 9; }
+    .cell-carre { aspect-ratio: 1 / 1; }
+
+    .cell img, .cell video, .cell iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
+    }
+
+    /* Image pleine largeur, proportion d'origine, sans recadrage */
+    .full img { width: 100%; height: auto; display: block; }
+
+    /* ── Blocs de texte centrés ── */
+    .bloc-texte {
+      max-width: 34em;
+      margin: 96px auto !important;
+      text-align: center;
+    }
+
+    .bloc-texte h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .bloc-texte p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #444;
+    }
+    .bloc-texte p + p { margin-top: 18px; }
+
+    .separateur {
+      height: 1px;
+      background: var(--gray-client);
+      margin: 112px 0 !important;
+    }
+
+    /* Même respiration sous les entretiens qu'au-dessus */
+    .row-entretiens { margin-bottom: 112px; }
+
+    /* ══════════════════════════════════════
+       AUTRES PROJETS
+    ══════════════════════════════════════ */
+    .more-divider { height: 1px; background: var(--black); margin: 112px var(--marge) 0; }
+    .more-section { padding: 48px var(--marge) 80px; }
+
+    .more-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+
+    .more-card { text-decoration: none; color: inherit; display: block; cursor: pointer; }
+
+    .more-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--gray-client);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .more-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.3s ease;
+    }
+
+    .more-thumb .hover-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0);
+      opacity: 0;
+      transition: opacity 0.3s ease, background 0.3s ease;
+    }
+
+    .more-thumb .hover-label span {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      padding: 0 12px;
+    }
+
+    .more-card:hover .more-thumb img { filter: brightness(0.4); }
+    .more-card:hover .more-thumb .hover-label { opacity: 1; background: rgba(0,0,0,0.3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      :root { --pad: 32px; --marge: 32px; }
+      nav { padding: 24px var(--pad); }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .proj-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .bloc-texte { margin: 64px auto !important; }
+      .separateur { margin: 72px 0 !important; }
+      .row-entretiens { margin-bottom: 72px; }
+      .more-divider { margin-top: 72px; }
+      .row-3 { grid-template-columns: repeat(2, 1fr); }
+      .more-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      :root { --pad: 20px; --marge: 20px; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+      .more-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENU MOBILE -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#grid" onclick="closeMobile()">Works</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="index.html">ELODIE HU</a>
+    <ul class="nav-links">
+      <li><a href="index.html#grid">Works</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="proj">
+
+    <!-- Image d'ouverture -->
+    <div class="proj-cover">
+      <img src="images/cgdd_cover_int.webp" alt="État de l'environnement en France, Commissariat général au développement durable" />
+    </div>
+
+    <!-- Titre, client, présentation, étiquettes -->
+    <div class="proj-head">
+      <div>
+        <h1 class="proj-title">État de l'environnement en France</h1>
+        <p class="proj-client">Commissariat général au développement durable</p>
+      </div>
+      <div>
+        <p class="proj-intro">
+          Quatre défis liés aux ressources, pollution, climat, biodiversité,
+          traduits en quatre vidéos animées et deux entretiens filmés.
+        </p>
+        <div class="tags">
+          <span class="tag tag-magenta"># motion design</span>
+          <span class="tag tag-cyan"># social media</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Les 4 vidéos animées -->
+    <div class="row-2">
+      <div class="cell cell-16-9">
+        <iframe src="https://www.youtube.com/embed/sLmf10ESaqY"
+                title="Épuisement des ressources naturelles" frameborder="0" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <div class="cell cell-16-9">
+        <iframe src="https://www.youtube.com/embed/gsTPGRpxMgs"
+                title="Le changement climatique" frameborder="0" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <div class="cell cell-16-9">
+        <iframe src="https://www.youtube.com/embed/RuHMLpLTIRI"
+                title="La pollution des milieux naturels" frameborder="0" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <div class="cell cell-16-9">
+        <iframe src="https://www.youtube.com/embed/DEp8ragRuGY"
+                title="Déclin de la biodiversité" frameborder="0" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Texte -->
+    <div class="bloc-texte">
+      <h2>Quatre défis, quatre récits</h2>
+      <p>
+        Tous les quatre ans, le Commissariat général au développement durable dresse
+        l'état de l'environnement en France. L'édition 2024 s'articule autour de quatre
+        défis étroitement liés : l'épuisement des ressources naturelles, la pollution
+        des milieux, le changement climatique et le déclin de la biodiversité.
+      </p>
+      <p>Une vidéo pour chacun.</p>
+    </div>
+
+    <!-- Les personnages -->
+    <div class="full">
+      <img src="images/cgdd_personnages.webp" alt="Les dix personnages de la série, éléments naturels personnifiés" loading="lazy" />
+    </div>
+
+    <!-- Texte -->
+    <div class="bloc-texte">
+      <p>
+        L'identité visuelle repose sur une galerie de personnages — une abeille, une
+        goutte d'eau, un nuage, un éclair, un caillou — qui donnent un visage aux
+        éléments naturels dont traite le rapport. En duo, ils soulèvent les
+        problématiques et dressent le constat.
+      </p>
+      <p>
+        La palette, épurée et douce, décline une teinte principale par épisode : elle
+        les distingue tout en restant fidèle à chaque sujet, et s'efface derrière les
+        chiffres.
+      </p>
+      <p>
+        L'ensemble se décline sur quatre vidéos animées et deux entretiens face caméra
+        avec des experts.
+      </p>
+    </div>
+
+    <!-- Duo -->
+    <div class="row-2">
+      <div class="cell cell-16-9"><img src="images/cgdd_1.webp" alt="Photogramme de la série" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/cgdd_2.webp" alt="Photogramme de la série" loading="lazy" /></div>
+    </div>
+
+    <!-- Grille de 6 -->
+    <div class="row-3">
+      <div class="cell cell-16-9"><img src="images/cgdd_3.webp" alt="Photogramme de la série" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/cgdd_4.webp" alt="Photogramme de la série" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/cgdd_5.webp" alt="Photogramme de la série" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/cgdd_6.webp" alt="Photogramme de la série" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/cgdd_7.webp" alt="Photogramme de la série" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/cgdd_8.webp" alt="Photogramme de la série" loading="lazy" /></div>
+    </div>
+
+    <div class="separateur"></div>
+
+    <!-- Les 2 entretiens face caméra -->
+    <div class="row-2 row-entretiens">
+      <div class="cell cell-carre">
+        <iframe src="https://www.youtube.com/embed/XVb1UWvFcXU"
+                title="Environnement : les 4 grands défis" frameborder="0" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+      <div class="cell cell-carre">
+        <iframe src="https://www.youtube.com/embed/bZddMxzQhcE"
+                title="Va-t-on manquer d'eau douce ?" frameborder="0" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Déclinaisons réseaux sociaux -->
+    <div class="row-3">
+      <div class="cell cell-carre"><img src="images/cgdd_rs_1.webp" alt="Déclinaison réseaux sociaux" loading="lazy" /></div>
+      <div class="cell cell-carre"><img src="images/cgdd_rs_2.webp" alt="Déclinaison réseaux sociaux" loading="lazy" /></div>
+      <div class="cell cell-carre"><img src="images/cgdd_rs_3.webp" alt="Déclinaison réseaux sociaux" loading="lazy" /></div>
+      <div class="cell cell-carre"><img src="images/cgdd_rs_4.webp" alt="Déclinaison réseaux sociaux" loading="lazy" /></div>
+      <div class="cell cell-carre"><img src="images/cgdd_rs_5.webp" alt="Déclinaison réseaux sociaux" loading="lazy" /></div>
+      <div class="cell cell-carre"><img src="images/cgdd_rs_6.webp" alt="Déclinaison réseaux sociaux" loading="lazy" /></div>
+    </div>
+
+  </main>
+
+  <div class="more-divider"></div>
+  <div class="more-section">
+    <p class="more-label">Autres projets</p>
+    <div class="more-grid" id="moreGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      var P = [
+        {h:"titlesequence.html", i:"tampopo_cover.webp", n:"Title sequence - Tampopo"},
+        {h:"orsay.html", i:"orsay-still-2.webp", n:"L'aventure impressionniste - Musée d'Orsay"},
+        {h:"pmu_contenus_digitaux.html", i:"pmuplay_cover.webp", n:"PMUPLAY® - contenus digitaux"},
+        {h:"cgdd.html", i:"sdes_cover.webp", n:"\u00c9tat de l\'environnement en France - CGDD"},
+        {h:"mugler.html", i:"mugler_cover.webp", n:"Les Exceptions — Mugler"},
+        {h:"humanappeal.html", i:"humanappeal-cover.webp", n:"Orphelins et enfants en contexte de crise - Human Appeal"},
+        {h:"illustrations.html", i:"illustrations_cover.webp", n:"Illustrations"},
+        {h:"clubmed.html", i:"qapsule_cover.webp", n:"ClubMED® - PMU®"},
+        {h:"insee.html", i:"insee_cover.webp", n:"L'essentiel du PIB - INSEE"},
+        {h:"cdd.html", i:"cdd_cover.webp", n:"Série de vidéo - Caisse des Dépôts"},
+        {h:"infographies.html", i:"infographies_cover.webp", n:"Infographie - Les Echos, Datagora ..."},
+        {h:"artisanat.html", i:"artisanat-5.webp", n:"Artisanats chinois"},
+        {h:"aznavour.html", i:"aznavour_cover.webp", n:"Charles Aznavour - Universal Music France"}
+      ];
+      var ici = location.pathname.split('/').pop() || 'index.html';
+      var pool = P.filter(function (p) { return p.h !== ici; });
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+      }
+      document.getElementById('moreGrid').innerHTML = pool.slice(0, 3).map(function (p) {
+        return '<a class="more-card" href="' + p.h + '">'
+             +   '<div class="more-thumb">'
+             +     '<img src="images/' + p.i + '" alt="" loading="lazy" />'
+             +     '<div class="hover-label"><span>' + p.n + '</span></div>'
+             +   '</div>'
+             + '</a>';
+      }).join('');
+    })();
+
+    function toggleMobile() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+      document.getElementById('hamburger').classList.toggle('open');
+    }
+    function closeMobile() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>
