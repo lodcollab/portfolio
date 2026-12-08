@@ -137,7 +137,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 48px;
       margin-top: 24px !important;
-      margin-bottom: 96px;
+      margin-bottom: 8.96vw;
     }
 
     .proj-title {
@@ -202,7 +202,7 @@
     /* ── Blocs de texte centrés ── */
     .bloc-texte {
       max-width: 34em;
-      margin: 8.7vw auto !important;
+      margin: 0 auto 13.75vw !important;
       text-align: center;
     }
 
@@ -226,19 +226,19 @@
       margin: 112px 0 !important;
     }
 
-    /* Respiration plus large sous la photo de conférence */
-    .apres-conference { margin-bottom: 15.5vw; }
+    /* Photo de conférence et vidéo, même largeur, centrées */
+    .media-reduit {
+      width: 54.8%;
+      margin-left: auto !important;
+      margin-right: auto;
+    }
+
+    .apres-conference { margin-bottom: 12.34vw; }
+    .apres-video      { margin-bottom: 16.25vw; }
 
     .logos {
       width: 90%;
       margin: 11.15vw auto 0 !important;
-    }
-
-    /* Média réduit et centré */
-    .media-reduit {
-      width: 65.8%;
-      margin-left: auto !important;
-      margin-right: auto;
     }
 
     /* ══════════════════════════════════════
@@ -306,7 +306,7 @@
       .proj-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px !important; }
       .bloc-texte { margin: 56px auto !important; }
       .logos { width: 100%; margin-top: 56px !important; }
-      .apres-conference { margin-bottom: 56px; }
+      .apres-conference, .apres-video { margin-bottom: 56px; }
       .separateur { margin: 72px 0 !important; }
       .media-reduit { width: 100%; }
       .more-divider { margin-top: 72px; }
@@ -350,7 +350,7 @@
     <div class="proj-head">
       <div>
         <h1 class="proj-title">L'aventure impressionniste</h1>
-        <p class="proj-client">Musée d'Orsay</p>
+        <p class="proj-client">Projet personnel</p>
       </div>
       <div>
         <p class="proj-intro">
@@ -365,16 +365,10 @@
       </div>
     </div>
 
-    <div class="cell cell-16-9 apres-conference">
-      <img src="images/orsay-still-1.webp" alt="La vidéo projetée pendant la conférence au Musée d'Orsay" />
+    <div class="cell cell-16-9 media-reduit apres-conference">
+      <img src="images/orsay_conference.webp" alt="La vidéo projetée pendant la conférence au Musée d'Orsay" />
     </div>
 
-    <div class="cell cell-16-9 media-reduit">
-      <iframe src="https://www.youtube.com/embed/dUanQJ4M0w4"
-              title="L'aventure impressionniste" frameborder="0" loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
-    </div>
 
     <div class="bloc-texte">
       <h2>De l'ensemble au fragment, du figuratif à l'abstrait</h2>
@@ -393,6 +387,13 @@
         et la rapidité contrebalancent l'atmosphère douce et calme de la peinture
         impressionniste.
       </p>
+    </div>
+
+    <div class="cell cell-16-9 media-reduit apres-video">
+      <iframe src="https://www.youtube.com/embed/dUanQJ4M0w4"
+              title="L'aventure impressionniste" frameborder="0" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
     </div>
 
     <div class="cell cell-16-9"><img src="images/orsay_1.webp" alt="Photogramme du film" loading="lazy" /></div>
