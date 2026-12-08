@@ -1,5 +1,15 @@
 # Conventions du portfolio
 
+## Textes du site
+
+Pas de tirets d'incise, pas de deux-points. On relie avec des virgules ou on
+coupe la phrase.
+
+Les étiquettes de projet s'écrivent sans dièse.
+
+Les textes fournis par Elodie font foi. On corrige la langue, on ne réécrit pas
+le fond et on n'ajoute rien de sa propre initiative.
+
 ## Réponses
 
 Court. Phrases simples. Pas d'explication technique sauf si elle est demandée.
