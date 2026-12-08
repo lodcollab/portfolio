@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Projet — Elodie Hu</title>
+  <title>L'aventure impressionniste — Elodie Hu</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
@@ -17,6 +17,8 @@
       --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --nav-h: 80px;
       --pad: 48px;
+      --marge: 8.35%;
+      --gap: 12px;
     }
 
     html { scroll-behavior: smooth; }
@@ -28,9 +30,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ══════════════════════════════════════
-       NAVBAR — identique à index.html
-    ══════════════════════════════════════ */
+    /* ── NAVBAR ── */
     nav {
       position: fixed;
       width: 100%;
@@ -42,13 +42,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 32px 48px;
-      border: none;
-      box-shadow: none;
+      padding: 32px var(--pad);
     }
 
     .nav-logo {
-      font-family: var(--font);
       font-weight: 700;
       font-size: 14px;
       letter-spacing: 0.02em;
@@ -56,14 +53,9 @@
       color: var(--black);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 58px;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 58px; list-style: none; }
 
     .nav-links a {
-      font-family: var(--font);
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -73,7 +65,6 @@
       position: relative;
       padding-bottom: 2px;
     }
-
     .nav-links a::after {
       content: '';
       position: absolute;
@@ -84,7 +75,6 @@
     }
     .nav-links a:hover::after { width: 100%; }
 
-    /* ── HAMBURGER ── */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -119,7 +109,6 @@
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
-      font-family: var(--font);
       font-size: 32px;
       font-weight: 700;
       text-decoration: none;
@@ -129,144 +118,51 @@
     }
 
     /* ══════════════════════════════════════
-       LAYOUT PRINCIPAL
-       Colonne gauche sticky + colonne droite médias
+       PAGE PROJET
+       Tout le contenu tient dans une colonne
+       de 83,3 % centrée.
     ══════════════════════════════════════ */
-
-    .project-wrapper {
-      /* commence sous la navbar */
-      padding-top: var(--nav-h);
-      padding-left: var(--pad);
-      padding-right: var(--pad);
+    .proj {
+      padding: calc(var(--nav-h) + 32px) var(--marge) 0;
     }
 
-    /* Séparateur haut — ligne fine comme sur brand-identity */
-    .project-divider {
-      width: 100%;
-      height: 1px;
-      background: var(--black);
-      margin-bottom: 48px;
-    }
+    .proj > * + * { margin-top: var(--gap); }
 
-    /* Zone à deux colonnes */
-    .project-body {
+    /* ── En-tête : image d'ouverture puis titre et texte ── */
+    .proj-cover img { width: 100%; height: auto; display: block; }
+
+    .proj-head {
       display: grid;
-      grid-template-columns: 1fr 3fr;
-      gap: 0 48px;
-      /* La hauteur est définie par la colonne médias */
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 24px !important;
+      margin-bottom: 96px;
     }
 
-    /* ── COLONNE GAUCHE — sticky ── */
-    .project-info {
-      position: sticky;
-      /* colle juste sous la navbar */
-      top: var(--nav-h);
-      /* s'arrête de coller quand la zone média se termine :
-         géré en JS en ajoutant .is-bottom */
-      padding-bottom: 48px;
-    }
-
-    .project-category {
-      font-size: 11px;
+    .proj-title {
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
-      color: var(--gray-client);
-      margin-bottom: 16px;
+      line-height: 1.25;
+      margin-bottom: 10px;
     }
 
-    .project-title {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 24px;
-      letter-spacing: -0.01em;
-    }
-
-    .project-description {
-      font-size: 13px;
+    .proj-client {
+      font-size: 15px;
       font-weight: 400;
-      line-height: 1.7;
+      color: #555;
+    }
+
+    .proj-intro {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
       color: #444;
-      margin-bottom: 32px;
+      margin-bottom: 14px;
     }
 
-    /* Métadonnées : client, année, rôle */
-    .project-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .meta-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gray-client);
-    }
-
-    .meta-value {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--black);
-    }
-
-    /* ── COLONNE DROITE — médias ── */
-    .project-medias {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 48px;
-    }
-
-    .media-block {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--gray-client);
-      overflow: hidden;
-    }
-
-    /* Bloc réduit 1,5x et centré, isolé par 260px de blanc
-       (248px de marge + les 12px de gap de .project-medias) */
-    .media-reduced {
-      width: 66.666%;
-      align-self: center;
-      margin: 248px 0;
-    }
-
-    .media-block img,
-    .media-block video,
-    .media-block iframe {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border: 0;
-    }
-
-    /* Image pleine largeur, proportion d'origine, sans recadrage */
-    .media-full img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* ── TAGS ── */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: -16px;
-      margin-bottom: 32px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 
     .tag {
       font-size: 12px;
@@ -278,40 +174,83 @@
     .tag-cyan    { color: #5BC9F2; }
     .tag-green   { color: #6BF56B; }
 
-    /* ══════════════════════════════════════
-       SECTION MORE
-    ══════════════════════════════════════ */
-    .more-section {
-      padding: 48px var(--pad) 80px;
+    /* ── Grilles de médias ── */
+    .row-2, .row-3 { display: grid; gap: var(--gap); }
+    .row-2 { grid-template-columns: repeat(2, 1fr); }
+    .row-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .cell {
+      width: 100%;
+      background: var(--gray-client);
+      overflow: hidden;
+    }
+    .cell-16-9  { aspect-ratio: 16 / 9; }
+    .cell-carre { aspect-ratio: 1 / 1; }
+
+    .cell img, .cell video, .cell iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
     }
 
-    .more-divider {
-      height: 1px;
-      background: var(--black);
-      margin: 0 var(--pad);
+    /* Image pleine largeur, proportion d'origine, sans recadrage */
+    .full img { width: 100%; height: auto; display: block; }
+
+    /* ── Blocs de texte centrés ── */
+    .bloc-texte {
+      max-width: 34em;
+      margin: 96px auto !important;
+      text-align: center;
     }
+
+    .bloc-texte h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .bloc-texte p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #444;
+    }
+    .bloc-texte p + p { margin-top: 18px; }
+
+    .separateur {
+      height: 1px;
+      background: var(--gray-client);
+      margin: 112px 0 !important;
+    }
+
+    .logos { margin-top: 96px !important; }
+
+    /* Média réduit et centré */
+    .media-reduit {
+      width: 65.8%;
+      margin-left: auto !important;
+      margin-right: auto;
+    }
+
+    /* ══════════════════════════════════════
+       AUTRES PROJETS
+    ══════════════════════════════════════ */
+    .more-divider { height: 1px; background: var(--black); margin: 112px var(--marge) 0; }
+    .more-section { padding: 48px var(--marge) 80px; }
 
     .more-label {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--black);
       margin-bottom: 24px;
     }
 
-    .more-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 
-    .more-card {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-      cursor: pointer;
-    }
+    .more-card { text-decoration: none; color: inherit; display: block; cursor: pointer; }
 
     .more-thumb {
       width: 100%;
@@ -321,10 +260,8 @@
       position: relative;
     }
 
-    .more-thumb img,
-    .more-thumb video {
-      width: 100%;
-      height: 100%;
+    .more-thumb img {
+      width: 100%; height: 100%;
       object-fit: cover;
       display: block;
       transition: filter 0.3s ease;
@@ -339,7 +276,6 @@
       background: rgba(0,0,0,0);
       opacity: 0;
       transition: opacity 0.3s ease, background 0.3s ease;
-      z-index: 2;
     }
 
     .more-thumb .hover-label span {
@@ -347,36 +283,31 @@
       font-weight: 700;
       color: #fff;
       text-align: center;
+      padding: 0 12px;
     }
 
-    .more-card:hover .more-thumb img,
-    .more-card:hover .more-thumb video { filter: brightness(0.4); }
-
-    .more-card:hover .more-thumb .hover-label {
-      opacity: 1;
-      background: rgba(0,0,0,0.3);
-    }
-
+    .more-card:hover .more-thumb img { filter: brightness(0.4); }
+    .more-card:hover .more-thumb .hover-label { opacity: 1; background: rgba(0,0,0,0.3); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 24px 32px; }
+      :root { --pad: 32px; --marge: 32px; }
+      nav { padding: 24px var(--pad); }
       .nav-links { display: none; }
       .hamburger { display: flex; }
-
-      .project-wrapper { padding-left: 32px; padding-right: 32px; }
-      .project-body { grid-template-columns: 1fr; gap: 32px 0; }
-      .project-info { position: relative; top: auto; }
-      .more-section { padding: 48px 32px 64px; }
+      .proj-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .bloc-texte { margin: 64px auto !important; }
+      .separateur { margin: 72px 0 !important; }
+      .media-reduit { width: 100%; }
+      .more-divider { margin-top: 72px; }
+      .row-3 { grid-template-columns: repeat(2, 1fr); }
       .more-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 540px) {
-      nav { padding: 20px; }
-      .project-wrapper { padding-left: 20px; padding-right: 20px; }
-      .more-section { padding: 48px 20px 48px; }
+      :root { --pad: 20px; --marge: 20px; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
       .more-grid { grid-template-columns: 1fr; }
-      .media-reduced { width: 100%; margin: 48px 0; }
     }
   </style>
 </head>
@@ -400,66 +331,91 @@
     </button>
   </nav>
 
-  <!-- ══════════════════════════════════════
-       ZONE PROJET
-  ══════════════════════════════════════ -->
-  <div class="project-wrapper">
+  <main class="proj">
 
-    <div class="project-divider"></div>
-
-    <div class="project-body" id="projectBody">
-
-      <!-- ── COLONNE GAUCHE : texte sticky ── -->
-      <div class="project-info" id="projectInfo">
-
-        <h1 class="project-title">L'aventure impressionniste</h1>
-
-        <p class="project-description">
-          À l’occasion des 150 ans de la première exposition impressionniste, 
-          Musée d’Orsay organize un cycle de conférences tout public abordera 
-          l’impressionnisme sous un angle neuf et dynamique. Cette vidéo a servi d’illustrer 
-          la conférence de Bénédicte Trémolières, restauratrice de peinture, sur la technique des impressionnistes.
-        </p>
-
-        <div class="tags">
-          <span class="tag tag-cyan">motion</span>
-          <span class="tag tag-magenta">direction artistique</span>
-        </div>
-
-      </div>
-      <!-- fin .project-info -->
-
-      <!-- ── COLONNE DROITE : médias ── -->
-      <div class="project-medias" id="projectMedias">
-
-        <div class="media-block">
-          <img src="images/orsay-still-1.webp" alt="L'aventure impressionniste, Musée d'Orsay" />
-        </div>
-
-        <div class="media-block media-reduced">
-          <iframe
-            src="https://www.youtube.com/embed/EE9gVFoBkTc"
-            title="L'aventure impressionniste — Musée d'Orsay"
-            frameborder="0"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-
-        <div class="media-full">
-          <img src="images/orsay_1.webp" alt="Planche de photogrammes de L'aventure impressionniste" loading="lazy" />
-        </div>
-
-      </div>
-      <!-- fin .project-medias -->
-
+    <div class="proj-cover">
+      <img src="images/orsay_cover_int.webp" alt="L'aventure impressionniste, Musée d'Orsay" />
     </div>
-    <!-- fin .project-body -->
 
-  </div>
-  <!-- fin .project-wrapper -->
+    <div class="proj-head">
+      <div>
+        <h1 class="proj-title">L'aventure impressionniste</h1>
+        <p class="proj-client">Musée d'Orsay</p>
+      </div>
+      <div>
+        <p class="proj-intro">
+          À l'occasion des 150 ans de la première exposition impressionniste, le Musée
+          d'Orsay organise un cycle de conférences sur l'impressionnisme sous un angle
+          neuf et dynamique. Cette vidéo a servi à illustrer la conférence de Bénédicte
+          Trémolières, restauratrice de peinture, sur la technique des impressionnistes.
+        </p>
+        <div class="tags">
+          <span class="tag tag-cyan">motion design</span>
+        </div>
+      </div>
+    </div>
 
-  
+    <div class="cell cell-16-9">
+      <img src="images/orsay-still-1.webp" alt="La vidéo projetée pendant la conférence au Musée d'Orsay" />
+    </div>
+
+    <div class="cell cell-16-9 media-reduit">
+      <iframe src="https://www.youtube.com/embed/dUanQJ4M0w4"
+              title="L'aventure impressionniste" frameborder="0" loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    </div>
+
+    <div class="bloc-texte">
+      <h2>De l'ensemble au fragment, du figuratif à l'abstrait</h2>
+      <p>
+        Se pencher sur la technique d'un peintre, c'est approcher l'œil de la toile, de
+        la touche de peinture. C'est voir ce qui est invisible au premier regard, voir
+        ce qui compose l'ensemble. Chez les impressionnistes, c'est la superposition et
+        la juxtaposition des touches de couleurs qui crée l'image telle qu'on la
+        perçoit. Qu'est-ce qui, dans la répartition, la forme, la couleur des touches de
+        peinture, crée ce mouvement et cette atmosphère si particuliers ?
+      </p>
+      <p>
+        Le film part de cette question, en resserrant dans l'œuvre jusqu'à ce qu'on ne
+        distingue plus que des formes abstraites. L'attention au détail implique
+        également l'attention au geste du peintre, le coup de pinceau, dont la vivacité
+        et la rapidité contrebalancent l'atmosphère douce et calme de la peinture
+        impressionniste.
+      </p>
+    </div>
+
+    <div class="cell cell-16-9"><img src="images/orsay_1.webp" alt="Photogramme du film" loading="lazy" /></div>
+
+    <div class="row-2">
+      <div class="cell cell-16-9"><img src="images/orsay_2.webp" alt="Photogramme du film" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/orsay_3.webp" alt="Photogramme du film" loading="lazy" /></div>
+    </div>
+
+    <div class="cell cell-16-9"><img src="images/orsay_4.webp" alt="Photogramme du film" loading="lazy" /></div>
+
+    <div class="row-2">
+      <div class="cell cell-16-9"><img src="images/orsay_5.webp" alt="Photogramme du film" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/orsay_6.webp" alt="Photogramme du film" loading="lazy" /></div>
+    </div>
+
+    <div class="row-2">
+      <div class="cell cell-16-9"><img src="images/orsay_7.webp" alt="Photogramme du film" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/orsay_8.webp" alt="Photogramme du film" loading="lazy" /></div>
+    </div>
+
+    <div class="cell cell-16-9"><img src="images/orsay_9.webp" alt="Photogramme du film" loading="lazy" /></div>
+
+    <div class="row-2">
+      <div class="cell cell-16-9"><img src="images/orsay_10.webp" alt="Photogramme du film" loading="lazy" /></div>
+      <div class="cell cell-16-9"><img src="images/orsay_11.webp" alt="Photogramme du film" loading="lazy" /></div>
+    </div>
+
+    <div class="full logos">
+      <img src="images/orsay_12.webp" alt="Musée d'Orsay, Conservatoire national supérieur de musique et de danse de Paris, MSI, Gobelins" loading="lazy" />
+    </div>
+
+  </main>
 
   <div class="more-divider"></div>
   <div class="more-section">
@@ -468,33 +424,28 @@
   </div>
 
   <script>
-    // 3 projets tirés au hasard, jamais la page courante, jamais de doublon.
     (function () {
       var P = [
         {h:"titlesequence.html", i:"tampopo_cover.webp", n:"Title sequence - Tampopo"},
-        {h:"orsay.html", i:"orsay-still-2.webp", n:"L'aventure impressionniste - Mus\u00e9e d'Orsay"},
-        {h:"pmu_contenus_digitaux.html", i:"pmuplay_cover.webp", n:"PMUPLAY\u00ae - contenus digitaux"},
+        {h:"orsay.html", i:"orsay-still-2.webp", n:"L'aventure impressionniste - Musée d'Orsay"},
+        {h:"pmu_contenus_digitaux.html", i:"pmuplay_cover.webp", n:"PMUPLAY® - contenus digitaux"},
         {h:"cgdd.html", i:"cgdd_cover_homepage.webp", n:"\u00c9tat de l\'environnement en France - CGDD"},
-        {h:"mugler.html", i:"mugler_cover.webp", n:"Les Exceptions \u2014 Mugler"},
+        {h:"mugler.html", i:"mugler_cover.webp", n:"Les Exceptions — Mugler"},
         {h:"humanappeal.html", i:"humanappeal-cover.webp", n:"Orphelins et enfants en contexte de crise - Human Appeal"},
         {h:"illustrations.html", i:"illustrations_cover.webp", n:"Illustrations"},
-        {h:"clubmed.html", i:"qapsule_cover.webp", n:"ClubMED\u00ae - PMU\u00ae"},
+        {h:"clubmed.html", i:"qapsule_cover.webp", n:"ClubMED® - PMU®"},
         {h:"insee.html", i:"insee_cover.webp", n:"L'essentiel du PIB - INSEE"},
-        {h:"cdd.html", i:"cdd_cover.webp", n:"S\u00e9rie de vid\u00e9o - Caisse des D\u00e9p\u00f4ts"},
+        {h:"cdd.html", i:"cdd_cover.webp", n:"Série de vidéo - Caisse des Dépôts"},
         {h:"infographies.html", i:"infographies_cover.webp", n:"Infographie - Les Echos, Datagora..."},
         {h:"artisanat.html", i:"artisanat-5.webp", n:"Artisanats chinois"},
         {h:"aznavour.html", i:"aznavour_cover.webp", n:"Charles Aznavour - Universal Music France"}
       ];
       var ici = location.pathname.split('/').pop() || 'index.html';
       var pool = P.filter(function (p) { return p.h !== ici; });
-
-      // Mélange de Fisher-Yates : chaque tirage est équiprobable,
-      // et retirer les éléments au fur et à mesure exclut les doublons.
       for (var i = pool.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
       }
-
       document.getElementById('moreGrid').innerHTML = pool.slice(0, 3).map(function (p) {
         return '<a class="more-card" href="' + p.h + '">'
              +   '<div class="more-thumb">'
@@ -504,10 +455,7 @@
              + '</a>';
       }).join('');
     })();
-  </script>
 
-  <script>
-    // ── Hamburger ──
     function toggleMobile() {
       document.getElementById('mobileMenu').classList.toggle('open');
       document.getElementById('hamburger').classList.toggle('open');
@@ -516,45 +464,6 @@
       document.getElementById('mobileMenu').classList.remove('open');
       document.getElementById('hamburger').classList.remove('open');
     }
-
-    // ── Sticky gauche : arrêt quand la zone média se termine ──
-    // Quand le bas de .project-medias arrive au bas de .project-info,
-    // on retire le sticky pour que les deux colonnes scrollent ensemble
-    // vers la section More.
-    const info   = document.getElementById('projectInfo');
-    const medias = document.getElementById('projectMedias');
-    const navH   = parseFloat(getComputedStyle(document.documentElement)
-                    .getPropertyValue('--nav-h')) || 80;
-
-    function onScroll() {
-      // Sous 900px les colonnes sont empilees : aucun sticky, sinon le texte
-      // reste fige par-dessus les medias. On vide le style en ligne pour
-      // rendre la main a la feuille de style.
-      if (window.innerWidth <= 900) {
-        info.style.position = '';
-        info.style.top      = '';
-        return;
-      }
-
-      const infoH    = info.offsetHeight;
-      const mediasBottom = medias.getBoundingClientRect().bottom;
-      const infoBottom   = navH + infoH;
-
-      if (mediasBottom <= infoBottom) {
-        // La zone médias est arrivée à hauteur de la colonne texte :
-        // on passe le texte en position relative pour qu'il suive le scroll
-        info.style.position = 'relative';
-        info.style.top      = 'auto';
-      } else {
-        info.style.position = 'sticky';
-        info.style.top      = navH + 'px';
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-
   </script>
 
 </body>
