@@ -17,8 +17,9 @@
       --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --nav-h: 80px;
       --pad: 48px;
-      --marge: 8.35%;
-      --gap: 12px;
+      --marge: 8.5%;
+      --gap: 1vw;
+      --blanc: 10.42vw;
     }
 
     html { scroll-behavior: smooth; }
@@ -126,7 +127,7 @@
       padding: calc(var(--nav-h) + 32px) var(--marge) 0;
     }
 
-    .proj > * + * { margin-top: var(--gap); }
+    .proj > * + * { margin-top: var(--blanc); }
 
     /* ── En-tête : image d'ouverture puis titre et texte ── */
     .proj-cover img { width: 100%; height: auto; display: block; }
@@ -201,7 +202,7 @@
     /* ── Blocs de texte centrés ── */
     .bloc-texte {
       max-width: 34em;
-      margin: 96px auto !important;
+      margin: 8.7vw auto !important;
       text-align: center;
     }
 
@@ -225,7 +226,13 @@
       margin: 112px 0 !important;
     }
 
-    .logos { margin-top: 96px !important; }
+    /* Respiration plus large sous la photo de conférence */
+    .apres-conference { margin-bottom: 15.5vw; }
+
+    .logos {
+      width: 90%;
+      margin: 11.15vw auto 0 !important;
+    }
 
     /* Média réduit et centré */
     .media-reduit {
@@ -295,8 +302,11 @@
       nav { padding: 24px var(--pad); }
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      .proj-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
-      .bloc-texte { margin: 64px auto !important; }
+      :root { --blanc: 56px; --gap: 12px; }
+      .proj-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px !important; }
+      .bloc-texte { margin: 56px auto !important; }
+      .logos { width: 100%; margin-top: 56px !important; }
+      .apres-conference { margin-bottom: 56px; }
       .separateur { margin: 72px 0 !important; }
       .media-reduit { width: 100%; }
       .more-divider { margin-top: 72px; }
@@ -355,7 +365,7 @@
       </div>
     </div>
 
-    <div class="cell cell-16-9">
+    <div class="cell cell-16-9 apres-conference">
       <img src="images/orsay-still-1.webp" alt="La vidéo projetée pendant la conférence au Musée d'Orsay" />
     </div>
 
