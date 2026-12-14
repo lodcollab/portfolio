@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Projet — Elodie Hu</title>
+  <meta name="color-scheme" content="only light" />
+  <title>Qapsule by ClubMED — Elodie Hu</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
@@ -17,9 +18,12 @@
       --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --nav-h: 80px;
       --pad: 48px;
+      --marge: 8.35%;
+      --gap: 12px;
+      --qap: #4100F5;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       font-family: var(--font);
@@ -28,9 +32,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ══════════════════════════════════════
-       NAVBAR — identique à index.html
-    ══════════════════════════════════════ */
+    /* ── NAVBAR ── */
     nav {
       position: fixed;
       width: 100%;
@@ -42,13 +44,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 32px 48px;
-      border: none;
-      box-shadow: none;
+      padding: 32px var(--pad);
     }
 
     .nav-logo {
-      font-family: var(--font);
       font-weight: 700;
       font-size: 14px;
       letter-spacing: 0.02em;
@@ -56,14 +55,9 @@
       color: var(--black);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 58px;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 58px; list-style: none; }
 
     .nav-links a {
-      font-family: var(--font);
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -73,7 +67,6 @@
       position: relative;
       padding-bottom: 2px;
     }
-
     .nav-links a::after {
       content: '';
       position: absolute;
@@ -84,7 +77,6 @@
     }
     .nav-links a:hover::after { width: 100%; }
 
-    /* ── HAMBURGER ── */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -119,7 +111,6 @@
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
-      font-family: var(--font);
       font-size: 32px;
       font-weight: 700;
       text-decoration: none;
@@ -129,136 +120,51 @@
     }
 
     /* ══════════════════════════════════════
-       LAYOUT PRINCIPAL
-       Colonne gauche sticky + colonne droite médias
+       PAGE PROJET
+       Tout le contenu tient dans une colonne
+       de 83,3 % centrée.
     ══════════════════════════════════════ */
-
-    .project-wrapper {
-      /* commence sous la navbar */
-      padding-top: var(--nav-h);
-      padding-left: var(--pad);
-      padding-right: var(--pad);
+    .proj {
+      padding: calc(var(--nav-h) + 32px) var(--marge) 0;
     }
 
-    /* Séparateur haut — ligne fine comme sur brand-identity */
-    .project-divider {
-      width: 100%;
-      height: 1px;
-      background: var(--black);
-      margin-bottom: 48px;
-    }
+    .proj > * + * { margin-top: var(--gap); }
 
-    /* Zone à deux colonnes */
-    .project-body {
+    /* ── En-tête : image d'ouverture puis titre et texte ── */
+    .proj-cover img { width: 100%; height: auto; display: block; }
+
+    .proj-head {
       display: grid;
-      grid-template-columns: 1fr 3fr;
-      gap: 0 48px;
-      /* La hauteur est définie par la colonne médias */
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 24px !important;
+      margin-bottom: 96px;
     }
 
-    /* ── COLONNE GAUCHE — sticky ── */
-    .project-info {
-      position: sticky;
-      /* colle juste sous la navbar */
-      top: var(--nav-h);
-      /* s'arrête de coller quand la zone média se termine :
-         géré en JS en ajoutant .is-bottom */
-      padding-bottom: 48px;
-    }
-
-    .project-category {
-      font-size: 11px;
+    .proj-title {
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
-      color: var(--gray-client);
-      margin-bottom: 16px;
+      line-height: 1.25;
+      margin-bottom: 10px;
     }
 
-    .project-title {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 24px;
-      letter-spacing: -0.01em;
-    }
-
-    .project-description {
-      font-size: 13px;
+    .proj-client {
+      font-size: 15px;
       font-weight: 400;
-      line-height: 1.7;
+      color: #555;
+    }
+
+    .proj-intro {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.55;
       color: #444;
-      margin-bottom: 32px;
+      margin-bottom: 14px;
     }
 
-    /* Métadonnées : client, année, rôle */
-    .project-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .meta-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gray-client);
-    }
-
-    .meta-value {
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--black);
-    }
-
-    /* ── COLONNE DROITE — médias ── */
-    .project-medias {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 48px;
-    }
-
-    .media-block {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--gray-client);
-      overflow: hidden;
-    }
-
-    .media-block img,
-    .media-block video,
-    .media-block iframe {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border: 0;
-    }
-
-    /* Image pleine largeur, proportion d'origine, sans recadrage */
-    .media-full img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* ── TAGS ── */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: -16px;
-      margin-bottom: 32px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 
     .tag {
       font-size: 12px;
@@ -270,40 +176,131 @@
     .tag-cyan    { color: #5BC9F2; }
     .tag-green   { color: #6BF56B; }
 
-    /* ══════════════════════════════════════
-       SECTION MORE
-    ══════════════════════════════════════ */
-    .more-section {
-      padding: 48px var(--pad) 80px;
+    /* ── Grilles de médias ── */
+    .row-2, .row-3 { display: grid; gap: var(--gap); }
+    .row-2 { grid-template-columns: repeat(2, 1fr); }
+    .row-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .cell {
+      width: 100%;
+      background: var(--gray-client);
+      overflow: hidden;
+    }
+    .cell-16-9  { aspect-ratio: 16 / 9; }
+    .cell-carre { aspect-ratio: 1 / 1; }
+
+    .cell img, .cell video, .cell iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
     }
 
-    .more-divider {
-      height: 1px;
-      background: var(--black);
-      margin: 0 var(--pad);
+    /* ══════════════════════════════════════
+       QAPSULE
+       Dégradé de fond sur toute la zone projet,
+       bandes en pleine largeur par dessus.
+    ══════════════════════════════════════ */
+    .proj {
+      background: url('images/qapsule_fond.webp') center top / 100% 100% no-repeat;
+      padding-bottom: 0;
+      color: var(--qap);
     }
+    .proj .proj-title,
+    .proj .proj-client,
+    .proj .proj-intro,
+    .proj .tag { color: var(--qap); }
+
+    /* Bande qui déborde des marges, sur toute la largeur */
+    .pleine { width: 100vw; margin-left: calc(50% - 50vw); }
+
+    /* Titre lu par les lecteurs d'écran, invisible à l'affichage */
+    .hors-ecran { position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    .pleine img { width: 100%; height: auto; display: block; }
+
+    /* Bloc centré à une largeur donnée */
+    .centre { margin-left: auto !important; margin-right: auto; }
+    .centre img { width: 100%; height: auto; display: block; }
+    .l80 { width: 80.3%; }
+    .l81 { width: 81.4%; }
+    .l89 { width: 89.2%; }
+
+    /* Texte Qui est ClubMED */
+    .qap-texte { max-width: 44em; margin-left: auto !important; margin-right: auto; text-align: center; }
+    .qap-texte h2 { font-size: 26px; font-weight: 700; margin-bottom: 26px; }
+    .qap-texte p { font-size: 15px; line-height: 1.6; }
+
+    /* Les trois newsletters, décalées comme sur la planche */
+    .news { display: flex; justify-content: center; align-items: flex-start; gap: 0.6%; }
+    .news img { width: 29.3%; height: auto; display: block; }
+    .news img:nth-child(1) { margin-top: 0.5vw; }
+    .news img:nth-child(3) { margin-top: 4.7vw; }
+
+    /* Respirations de la page */
+    .q1 { margin-top: 0 !important; }
+    .q10 { margin-top: 2.19vw !important; }
+    .q2 { margin-top: 4.84vw !important; }
+    .q3 { margin-top: 4.64vw !important; }
+    .q0 { margin-top: 0 !important; }
+    .q4 { margin-top: 1.77vw !important; }
+    .q5 { margin-top: 0.94vw !important; }
+    .q6 { margin-top: 2.81vw !important; }
+    .q7 { margin-top: 6.15vw !important; }
+    .q8 { margin-top: 6.40vw !important; }
+    .q9 { margin-top: 4.79vw !important; }
+
+    /* Image pleine largeur, proportion d'origine, sans recadrage */
+    .full img { width: 100%; height: auto; display: block; }
+
+    /* ── Blocs de texte centrés ── */
+    .bloc-texte {
+      max-width: 34em;
+      margin: 96px auto !important;
+      text-align: center;
+    }
+
+    .bloc-texte h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .bloc-texte p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #444;
+    }
+    .bloc-texte p + p { margin-top: 18px; }
+
+    .separateur {
+      height: 1px;
+      background: var(--gray-client);
+      margin: 112px 0 !important;
+    }
+
+    /* Même respiration sous les entretiens qu'au-dessus */
+    .row-entretiens { margin-bottom: 112px; }
+
+    /* ══════════════════════════════════════
+       AUTRES PROJETS
+    ══════════════════════════════════════ */
+    .more-divider { height: 1px; background: var(--black); margin: 112px var(--marge) 0; }
+    .more-section { padding: 48px var(--marge) 80px; }
 
     .more-label {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--black);
       margin-bottom: 24px;
     }
 
-    .more-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 
-    .more-card {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-      cursor: pointer;
-    }
+    .more-card { text-decoration: none; color: inherit; display: block; cursor: pointer; }
 
     .more-thumb {
       width: 100%;
@@ -313,10 +310,8 @@
       position: relative;
     }
 
-    .more-thumb img,
-    .more-thumb video {
-      width: 100%;
-      height: 100%;
+    .more-thumb img {
+      width: 100%; height: 100%;
       object-fit: cover;
       display: block;
       transition: filter 0.3s ease;
@@ -331,7 +326,6 @@
       background: rgba(0,0,0,0);
       opacity: 0;
       transition: opacity 0.3s ease, background 0.3s ease;
-      z-index: 2;
     }
 
     .more-thumb .hover-label span {
@@ -339,34 +333,34 @@
       font-weight: 700;
       color: #fff;
       text-align: center;
+      padding: 0 12px;
     }
 
-    .more-card:hover .more-thumb img,
-    .more-card:hover .more-thumb video { filter: brightness(0.4); }
-
-    .more-card:hover .more-thumb .hover-label {
-      opacity: 1;
-      background: rgba(0,0,0,0.3);
-    }
-
+    .more-card:hover .more-thumb img { filter: brightness(0.4); }
+    .more-card:hover .more-thumb .hover-label { opacity: 1; background: rgba(0,0,0,0.3); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 24px 32px; }
+      :root { --pad: 32px; --marge: 32px; }
+      nav { padding: 24px var(--pad); }
       .nav-links { display: none; }
       .hamburger { display: flex; }
+      .proj-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .bloc-texte { margin: 64px auto !important; }
+      .separateur { margin: 72px 0 !important; }
+      .row-entretiens { margin-bottom: 72px; }
+      .more-divider { margin-top: 72px; }
+      .row-3 { grid-template-columns: repeat(2, 1fr); }
+      .l80, .l81, .l89 { width: 100%; }
+      .news { flex-direction: column; align-items: center; gap: var(--gap); }
 
-      .project-wrapper { padding-left: 32px; padding-right: 32px; }
-      .project-body { grid-template-columns: 1fr; gap: 32px 0; }
-      .project-info { position: relative; top: auto; }
-      .more-section { padding: 48px 32px 64px; }
+      .news img { width: 80%; margin-top: 0 !important; }
       .more-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 540px) {
-      nav { padding: 20px; }
-      .project-wrapper { padding-left: 20px; padding-right: 20px; }
-      .more-section { padding: 48px 20px 48px; }
+      :root { --pad: 20px; --marge: 20px; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
       .more-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -391,49 +385,43 @@
     </button>
   </nav>
 
-  <!-- ══════════════════════════════════════
-       ZONE PROJET
-  ══════════════════════════════════════ -->
-  <div class="project-wrapper">
+  <main class="proj">
 
-    <div class="project-divider"></div>
-
-    <div class="project-body" id="projectBody">
-
-      <!-- ── COLONNE GAUCHE : texte sticky ── -->
-      <div class="project-info" id="projectInfo">
-
-        <h1 class="project-title">ClubMED® - PMU®</h1>
-
-        <p class="project-description">
-          Chez PMU®, plus précisément à la MED (Marque, Expérience et Design), les managers ont créé une mini agence créative constituée exclusivement d'alternants aux expertises variées : design, stratégie, social media, UI/UX... L'objectif : mieux se connaître, partager ses connaissances et travailler sur des projets ludiques, libres et en autonomie. Les projets élaborés visent à apporter de nouveaux concepts pour moderniser et raconter l'histoire de PMU. Tous les contenus sont dédiés à la communication interne.
-        </p>
-
-        <div class="tags">
-          <span class="tag tag-magenta">direction artistique</span>
-          <span class="tag tag-cyan">graphisme</span>
-        </div>
-
-      </div>
-      <!-- fin .project-info -->
-
-      <!-- ── COLONNE DROITE : médias ── -->
-      <div class="project-medias" id="projectMedias">
-
-        <div class="media-full">
-          <img src="images/qapsule_1.webp" alt="ClubMED® x PMU®, présentation du projet" />
-        </div>
-
-      </div>
-      <!-- fin .project-medias -->
-
+    <!-- Image d'ouverture -->
+    <div class="proj-cover">
+      <img src="images/qapsule_cover_int.webp" alt="Qapsule by ClubMED, image d'ouverture" />
     </div>
-    <!-- fin .project-body -->
 
-  </div>
-  <!-- fin .project-wrapper -->
+    <!-- Bande d'ouverture : titre, présentation, qui est ClubMED, principes -->
+    <h1 class="hors-ecran">Qapsule, ClubMED, Pari Mutuel Urbain</h1>
+    <div class="pleine q1">
+      <img src="images/qapsule_tete.webp" alt="Qapsule, ClubMED, Pari Mutuel Urbain. Direction artistique, motion design, graphisme. Qapsule est un projet dont le concept est inspiré de la célèbre boîte à questions de Canal+. Chaque mois, un projet est présenté en interne sous forme de capsule vidéo. Qui est ClubMED ? Chez PMU, plus précisément à la MED, les managers ont créé une mini agence créative composée exclusivement d'alternants. Trois principes, un contenu facile à consommer, une présentation des pôles et des projets brûlants de la MED, compréhensible, énergique, fun. Contenus Instagram." />
+    </div>
 
-  
+    <!-- Les six épisodes -->
+    <div class="centre l80 q10"><img src="images/qapsule_4.webp" alt="Épisodes 1 à 3" loading="lazy" /></div>
+    <div class="centre l80 q5"><img src="images/qapsule_5.webp" alt="Coulisses du tournage" loading="lazy" /></div>
+    <div class="centre l80 q5"><img src="images/qapsule_6.webp" alt="Épisodes 4 à 6" loading="lazy" /></div>
+
+    <!-- Newsletters -->
+    <div class="pleine q6"><img src="images/qapsule_8.webp" alt="Newsletters" loading="lazy" /></div>
+    <div class="news q0">
+      <img src="images/qapsule_7.webp" alt="Newsletter, éditions PMU.fr et Dadahuète" loading="lazy" />
+      <img src="images/qapsule_9.webp" alt="Newsletter, Qapsule qu'est-ce que c'est" loading="lazy" />
+      <img src="images/qapsule_10.webp" alt="Newsletter, éditions Twister et LPMU" loading="lazy" />
+    </div>
+
+    <!-- Manifeste -->
+    <div class="centre l81 q7"><img src="images/qapsule_11.webp" alt="Que chaque contenu soit une trace, un témoignage de notre créativité et de notre collaboration" loading="lazy" /></div>
+
+    <!-- Les formats -->
+    <div class="centre l89 q8"><img src="images/qapsule_12.webp" alt="Stories, carrousels, podcast et réels" loading="lazy" /></div>
+
+    <!-- Bandeau final -->
+    <div class="pleine q9"><img src="images/qapsule_13.webp" alt="Bandeau ClubMED" loading="lazy" /></div>
+
+  </main>
+
   <div class="more-divider"></div>
   <div class="more-section">
     <p class="more-label">Autres projets</p>
@@ -441,33 +429,29 @@
   </div>
 
   <script>
-    // 3 projets tirés au hasard, jamais la page courante, jamais de doublon.
     (function () {
       var P = [
         {h:"titlesequence.html", i:"tampopo_cover.webp", n:"Title sequence - Tampopo"},
-        {h:"orsay.html", i:"orsay-still-2.webp", n:"L'aventure impressionniste - Mus\u00e9e d'Orsay"},
-        {h:"pmu_contenus_digitaux.html", i:"pmuplay_cover.webp", n:"PMUPLAY\u00ae - contenus digitaux"},
+        {h:"orsay.html", i:"orsay-still-2.webp", n:"L'aventure impressionniste - Musée d'Orsay"},
+        {h:"pmu_contenus_digitaux.html", i:"pmuplay_cover.webp", n:"PMUPLAY® - contenus digitaux"},
+        {h:"pmuavecvous.html", i:"pmuavecvous_cover.webp", n:"PMU avec vous - jeu responsable"},
         {h:"cgdd.html", i:"cgdd_cover_homepage.webp", n:"\u00c9tat de l\'environnement en France - CGDD"},
-        {h:"mugler.html", i:"mugler_cover.webp", n:"Les Exceptions \u2014 Mugler"},
+        {h:"mugler.html", i:"mugler_cover.webp", n:"Les Exceptions — Mugler"},
         {h:"humanappeal.html", i:"humanappeal-cover.webp", n:"Orphelins et enfants en contexte de crise - Human Appeal"},
         {h:"illustrations.html", i:"illustrations_cover.webp", n:"Illustrations"},
-        {h:"clubmed.html", i:"qapsule_cover.webp", n:"ClubMED\u00ae - PMU\u00ae"},
+        {h:"clubmed.html", i:"qapsule_cover.webp", n:"ClubMED® - PMU®"},
         {h:"insee.html", i:"insee_cover_homepage.webp", n:"L'essentiel du PIB - INSEE"},
-        {h:"cdd.html", i:"cdd_cover.webp", n:"S\u00e9rie de vid\u00e9o - Caisse des D\u00e9p\u00f4ts"},
+        {h:"cdc.html", i:"cdc_cover.webp", n:"Caisse des dépôts et consignations x Datagora"},
         {h:"infographies.html", i:"infographies_cover.webp", n:"Infographie - Les Echos, Datagora..."},
         {h:"artisanat.html", i:"artisanat-5.webp", n:"Artisanats chinois"},
         {h:"aznavour.html", i:"aznavour_cover.webp", n:"Charles Aznavour - Universal Music France"}
       ];
       var ici = location.pathname.split('/').pop() || 'index.html';
       var pool = P.filter(function (p) { return p.h !== ici; });
-
-      // Mélange de Fisher-Yates : chaque tirage est équiprobable,
-      // et retirer les éléments au fur et à mesure exclut les doublons.
       for (var i = pool.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
       }
-
       document.getElementById('moreGrid').innerHTML = pool.slice(0, 3).map(function (p) {
         return '<a class="more-card" href="' + p.h + '">'
              +   '<div class="more-thumb">'
@@ -477,10 +461,7 @@
              + '</a>';
       }).join('');
     })();
-  </script>
 
-  <script>
-    // ── Hamburger ──
     function toggleMobile() {
       document.getElementById('mobileMenu').classList.toggle('open');
       document.getElementById('hamburger').classList.toggle('open');
@@ -489,45 +470,6 @@
       document.getElementById('mobileMenu').classList.remove('open');
       document.getElementById('hamburger').classList.remove('open');
     }
-
-    // ── Sticky gauche : arrêt quand la zone média se termine ──
-    // Quand le bas de .project-medias arrive au bas de .project-info,
-    // on retire le sticky pour que les deux colonnes scrollent ensemble
-    // vers la section More.
-    const info   = document.getElementById('projectInfo');
-    const medias = document.getElementById('projectMedias');
-    const navH   = parseFloat(getComputedStyle(document.documentElement)
-                    .getPropertyValue('--nav-h')) || 80;
-
-    function onScroll() {
-      // Sous 900px les colonnes sont empilees : aucun sticky, sinon le texte
-      // reste fige par-dessus les medias. On vide le style en ligne pour
-      // rendre la main a la feuille de style.
-      if (window.innerWidth <= 900) {
-        info.style.position = '';
-        info.style.top      = '';
-        return;
-      }
-
-      const infoH    = info.offsetHeight;
-      const mediasBottom = medias.getBoundingClientRect().bottom;
-      const infoBottom   = navH + infoH;
-
-      if (mediasBottom <= infoBottom) {
-        // La zone médias est arrivée à hauteur de la colonne texte :
-        // on passe le texte en position relative pour qu'il suive le scroll
-        info.style.position = 'relative';
-        info.style.top      = 'auto';
-      } else {
-        info.style.position = 'sticky';
-        info.style.top      = navH + 'px';
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-
   </script>
 
 </body>
