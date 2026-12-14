@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Projet — Elodie Hu</title>
+  <meta name="color-scheme" content="only light" />
+  <title>Autopsie sensorielle — Elodie Hu</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
@@ -11,18 +12,22 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Page en fond noir : --black désigne l'encre, --white le fond.
-         Les deux valeurs sont inversées ici, le reste de la feuille suit. */
-      --black: #FFFFFF;
+      /* Page sur fond noir, quel que soit le mode du visiteur.
+         Les deux variables sont inversées, le reste du site
+         garde ses réglages habituels. */
+      --black: #ffffff;
+      --gray-client: #3A3A3A;
       --white: #111111;
-      --gray-client: #7C7C7C;
-      --placeholder: #262626;
       --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --nav-h: 80px;
       --pad: 48px;
+      --marge: 8.35%;
+      --gap: 12px;
     }
 
     html { scroll-behavior: smooth; }
+
+    html { background: #111111; }
 
     body {
       font-family: var(--font);
@@ -31,9 +36,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ══════════════════════════════════════
-       NAVBAR — identique à index.html
-    ══════════════════════════════════════ */
+    /* ── NAVBAR ── */
     nav {
       position: fixed;
       width: 100%;
@@ -45,13 +48,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 32px 48px;
-      border: none;
-      box-shadow: none;
+      padding: 32px var(--pad);
     }
 
     .nav-logo {
-      font-family: var(--font);
       font-weight: 700;
       font-size: 14px;
       letter-spacing: 0.02em;
@@ -59,14 +59,9 @@
       color: var(--black);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 58px;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 58px; list-style: none; }
 
     .nav-links a {
-      font-family: var(--font);
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -76,7 +71,6 @@
       position: relative;
       padding-bottom: 2px;
     }
-
     .nav-links a::after {
       content: '';
       position: absolute;
@@ -87,7 +81,6 @@
     }
     .nav-links a:hover::after { width: 100%; }
 
-    /* ── HAMBURGER ── */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -122,7 +115,6 @@
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
-      font-family: var(--font);
       font-size: 32px;
       font-weight: 700;
       text-decoration: none;
@@ -132,154 +124,51 @@
     }
 
     /* ══════════════════════════════════════
-       LAYOUT PRINCIPAL
-       Colonne gauche sticky + colonne droite médias
+       PAGE PROJET
+       Tout le contenu tient dans une colonne
+       de 83,3 % centrée.
     ══════════════════════════════════════ */
-
-    .project-wrapper {
-      /* commence sous la navbar */
-      padding-top: var(--nav-h);
-      padding-left: var(--pad);
-      padding-right: var(--pad);
+    .proj {
+      padding: calc(var(--nav-h) + 32px) var(--marge) 0;
     }
 
-    /* Séparateur haut — ligne fine comme sur brand-identity */
-    .project-divider {
-      width: 100%;
-      height: 1px;
-      background: var(--black);
-      margin-bottom: 48px;
-    }
+    .proj > * + * { margin-top: var(--gap); }
 
-    /* Zone à deux colonnes */
-    .project-body {
+    /* ── En-tête : image d'ouverture puis titre et texte ── */
+    .proj-cover img { width: 100%; height: auto; display: block; }
+
+    .proj-head {
       display: grid;
-      grid-template-columns: 1fr 3fr;
-      gap: 0 48px;
-      /* La hauteur est définie par la colonne médias */
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 24px !important;
+      margin-bottom: 96px;
     }
 
-    /* ── COLONNE GAUCHE — sticky ── */
-    .project-info {
-      position: sticky;
-      /* colle juste sous la navbar */
-      top: var(--nav-h);
-      /* s'arrête de coller quand la zone média se termine :
-         géré en JS en ajoutant .is-bottom */
-      padding-bottom: 48px;
-    }
-
-    .project-category {
-      font-size: 11px;
+    .proj-title {
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
-      color: var(--gray-client);
-      margin-bottom: 16px;
+      line-height: 1.25;
+      margin-bottom: 10px;
     }
 
-    .project-title {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 24px;
-      letter-spacing: -0.01em;
-    }
-
-    .project-description {
-      font-size: 13px;
+    .proj-client {
+      font-size: 15px;
       font-weight: 400;
-      line-height: 1.7;
-      color: #B5B5B5;
-      margin-bottom: 32px;
+      color: #a8a8a8;
     }
 
-    /* Métadonnées : client, année, rôle */
-    .project-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .meta-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gray-client);
-    }
-
-    .meta-value {
-      font-size: 13px;
+    .proj-intro {
+      font-size: 14px;
       font-weight: 400;
-      color: var(--black);
+      line-height: 1.55;
+      color: #c9c9c9;
+      margin-bottom: 14px;
     }
 
-    /* ── COLONNE DROITE — médias ── */
-    .project-medias {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 48px;
-    }
-
-    .media-block {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--placeholder);
-      overflow: hidden;
-    }
-
-    .media-block img,
-    .media-block video,
-    .media-block iframe {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border: 0;
-    }
-
-    /* Image pleine largeur, proportion d'origine, sans recadrage */
-    .media-full img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Les 3 vidéos occupent une hauteur d'écran entière et sont centrées
-       dedans : quand on est dessus, aucune image n'est visible autour. */
-    .media-videos {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    /* Empilées et réduites à la même largeur que la vidéo d'Orsay */
-    .media-row {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .media-row .media-block { width: 66.666%; }
-
-    /* ── TAGS ── */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: -16px;
-      margin-bottom: 32px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 
     .tag {
       font-size: 12px;
@@ -291,53 +180,142 @@
     .tag-cyan    { color: #5BC9F2; }
     .tag-green   { color: #6BF56B; }
 
-    /* ══════════════════════════════════════
-       SECTION MORE
-    ══════════════════════════════════════ */
-    .more-section {
-      padding: 48px var(--pad) 80px;
+    /* ── Grilles de médias ── */
+    .row-2, .row-3 { display: grid; gap: var(--gap); }
+    .row-2 { grid-template-columns: repeat(2, 1fr); }
+    .row-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .cell {
+      width: 100%;
+      background: var(--gray-client);
+      overflow: hidden;
+    }
+    .cell-16-9  { aspect-ratio: 16 / 9; }
+    .cell-carre { aspect-ratio: 1 / 1; }
+
+    .cell img, .cell video, .cell iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
     }
 
-    .more-divider {
-      height: 1px;
-      background: var(--black);
-      margin: 0 var(--pad);
+    /* Image pleine largeur, proportion d'origine, sans recadrage */
+    .full img { width: 100%; height: auto; display: block; }
+
+    /* Média réduit et centré */
+    .media-reduit { width: 66.1%; margin-left: auto !important; margin-right: auto; }
+
+    /* Duo vidéo et image verticale, calé à gauche ou à droite */
+    .duo { display: flex; align-items: center; gap: 9.4%; }
+    .duo-droite { justify-content: flex-end; }
+    .duo-gauche { justify-content: flex-start; }
+    .duo .part-video { width: 39.8%; }
+    .duo .part-image { width: 41.1%; }
+    .duo .part-image img { width: 100%; height: auto; display: block; }
+
+    /* Textes centrés en gras */
+    .bloc-fort {
+      max-width: 30em;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
     }
+
+    /* Respirations de la page */
+    .b1  { margin-top: 10.36vw !important; }
+    .b2  { margin-top: 14.95vw !important; }
+    .b3  { margin-top: 11.93vw !important; }
+    .b4  { margin-top: 11.56vw !important; }
+    .b5  { margin-top: 14.53vw !important; }
+    .b6  { margin-top: 16.25vw !important; }
+    .b7  { margin-top: 16.46vw !important; }
+    .b8  { margin-top: 14.95vw !important; }
+    .b9  { margin-top: 11.61vw !important; }
+    .b10 { margin-top: 10.99vw !important; }
+
+    /* Respirations de la page */
+    .apres-tete       { margin-top: 9.01vw !important; }
+    .apres-video      { margin-top: 7.86vw !important; }
+    .apres-texte      { margin-top: 7.86vw !important; }
+    .avant-storyboard { margin-top: 12.7vw !important; }
+    .apres-storyboard { margin-top: 11.35vw !important; }
+
+    .libelle {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 2.6vw !important;
+    }
+    .libelle + * { margin-top: var(--gap) !important; }
+
+    /* ── Blocs de texte centrés ── */
+    .bloc-texte {
+      max-width: 34em;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .bloc-texte h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .bloc-texte p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #c9c9c9;
+    }
+    .bloc-texte p + p { margin-top: 18px; }
+    .bloc-texte .sous-titre { color: var(--black); margin-bottom: 26px; }
+    .bloc-texte h2 + .sous-titre { margin-top: 0; }
+
+    .separateur {
+      height: 1px;
+      background: var(--gray-client);
+      margin: 112px 0 !important;
+    }
+
+    /* Même respiration sous les entretiens qu'au-dessus */
+    .row-entretiens { margin-bottom: 112px; }
+
+    /* ══════════════════════════════════════
+       AUTRES PROJETS
+    ══════════════════════════════════════ */
+    .more-divider { height: 1px; background: var(--black); margin: 112px var(--marge) 0; }
+    .more-section { padding: 48px var(--marge) 80px; }
 
     .more-label {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--black);
       margin-bottom: 24px;
     }
 
-    .more-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 
-    .more-card {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-      cursor: pointer;
-    }
+    .more-card { text-decoration: none; color: inherit; display: block; cursor: pointer; }
 
     .more-thumb {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: var(--placeholder);
+      background: var(--gray-client);
       overflow: hidden;
       position: relative;
     }
 
-    .more-thumb img,
-    .more-thumb video {
-      width: 100%;
-      height: 100%;
+    .more-thumb img {
+      width: 100%; height: 100%;
       object-fit: cover;
       display: block;
       transition: filter 0.3s ease;
@@ -352,7 +330,6 @@
       background: rgba(0,0,0,0);
       opacity: 0;
       transition: opacity 0.3s ease, background 0.3s ease;
-      z-index: 2;
     }
 
     .more-thumb .hover-label span {
@@ -360,37 +337,33 @@
       font-weight: 700;
       color: #fff;
       text-align: center;
+      padding: 0 12px;
     }
 
-    .more-card:hover .more-thumb img,
-    .more-card:hover .more-thumb video { filter: brightness(0.4); }
-
-    .more-card:hover .more-thumb .hover-label {
-      opacity: 1;
-      background: rgba(0,0,0,0.3);
-    }
-
+    .more-card:hover .more-thumb img { filter: brightness(0.4); }
+    .more-card:hover .more-thumb .hover-label { opacity: 1; background: rgba(0,0,0,0.5); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 24px 32px; }
+      :root { --pad: 32px; --marge: 32px; }
+      nav { padding: 24px var(--pad); }
       .nav-links { display: none; }
       .hamburger { display: flex; }
-
-      .project-wrapper { padding-left: 32px; padding-right: 32px; }
-      .project-body { grid-template-columns: 1fr; gap: 32px 0; }
-      .project-info { position: relative; top: auto; }
-      .more-section { padding: 48px 32px 64px; }
+      .proj-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .media-reduit { width: 100%; }
+      .duo { flex-direction: column; gap: var(--gap); }
+      .duo .part-video, .duo .part-image { width: 100%; }
+      .separateur { margin: 72px 0 !important; }
+      .row-entretiens { margin-bottom: 72px; }
+      .more-divider { margin-top: 72px; }
+      .row-3 { grid-template-columns: repeat(2, 1fr); }
       .more-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 540px) {
-      nav { padding: 20px; }
-      .project-wrapper { padding-left: 20px; padding-right: 20px; }
-      .more-section { padding: 48px 20px 48px; }
+      :root { --pad: 20px; --marge: 20px; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
       .more-grid { grid-template-columns: 1fr; }
-      .media-row .media-block { width: 100%; }
-      .media-videos { min-height: 0; margin: 48px 0; }
     }
   </style>
 </head>
@@ -414,107 +387,85 @@
     </button>
   </nav>
 
-  <!-- ══════════════════════════════════════
-       ZONE PROJET
-  ══════════════════════════════════════ -->
-  <div class="project-wrapper">
+  <main class="proj">
 
-    <div class="project-divider"></div>
-
-    <div class="project-body" id="projectBody">
-
-      <!-- ── COLONNE GAUCHE : texte sticky ── -->
-      <div class="project-info" id="projectInfo">
-
-        <h1 class="project-title">Les Exceptions - Mugler</h1>
-
-        <p class="project-description">
-          Les Exceptions est une gamme de parfums emblématique de la maison Mugler. 
-          Dans le cadre d'un projet d'école, notre équipe a voulu mêler l'univers Mugler
-           à notre identité créative. En mixant animation et scans des ingrédients,
-           nous avons réalisé 3 vidéos alliant esthétiques sensorielles et visuelles, pour sublimer chaque fragrance de la gamme.
-        </p>
-
-        <div class="tags">
-          <span class="tag tag-magenta">direction artistique</span>
-          <span class="tag tag-cyan">motion</span>
-        </div>
-
-      </div>
-      <!-- fin .project-info -->
-
-      <!-- ── COLONNE DROITE : médias ── -->
-      <div class="project-medias" id="projectMedias">
-
-        <div class="media-full">
-          <img src="images/mugler_1.webp" alt="Les Exceptions, Mugler" />
-        </div>
-
-        <div class="media-full">
-          <img src="images/mugler_2.webp" alt="Les Exceptions, Mugler" loading="lazy" />
-        </div>
-
-        <div class="media-full">
-          <img src="images/mugler_3.webp" alt="Les Exceptions, Mugler" loading="lazy" />
-        </div>
-
-        <div class="media-full">
-          <img src="images/mugler_4.webp" alt="Les Exceptions, Mugler" loading="lazy" />
-        </div>
-
-        <div class="media-videos">
-          <div class="media-row">
-
-            <div class="media-block">
-              <iframe
-                src="https://www.youtube.com/embed/gZCSxaCuSHE"
-                title="Les Exceptions, Mugler — fragrance 1"
-                frameborder="0"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-            </div>
-
-            <div class="media-block">
-              <iframe
-                src="https://www.youtube.com/embed/4a0_yNDss70"
-                title="Les Exceptions, Mugler — fragrance 2"
-                frameborder="0"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-            </div>
-
-            <div class="media-block">
-              <iframe
-                src="https://www.youtube.com/embed/FAhvxv4vTRg"
-                title="Les Exceptions, Mugler — fragrance 3"
-                frameborder="0"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="media-full">
-          <img src="images/mugler_5.webp" alt="Les Exceptions, Mugler" loading="lazy" />
-        </div>
-
-      </div>
-      <!-- fin .project-medias -->
-
+    <!-- Image d'ouverture -->
+    <div class="proj-cover">
+      <img src="images/mugler_cover_int.webp" alt="Un pétale et une rose scannés, traités en couleurs irisées" />
     </div>
-    <!-- fin .project-body -->
 
-  </div>
-  <!-- fin .project-wrapper -->
+    <!-- Titre, client, présentation, étiquettes -->
+    <div class="proj-head">
+      <div>
+        <h1 class="proj-title">Autopsie sensorielle</h1>
+        <p class="proj-client">Projet personnel</p>
+      </div>
+      <div>
+        <p class="proj-intro">Les Exceptions est une gamme de parfums de la maison Mugler. Trois vidéos courtes et très denses développent une identité inhabituelle, qui pousse l'étrangeté au maximum.</p>
+        <div class="tags">
+          <span class="tag tag-magenta">motion design</span>
+        </div>
+      </div>
+    </div>
 
-  <!-- ══════════════════════════════════════
-       SECTION MORE — autres projets
-  ══════════════════════════════════════ -->
- 
+    <!-- Planche des ingrédients scannés -->
+    <div class="full b1">
+      <img src="images/mugler_1.webp" alt="Planche des ingrédients scannés" loading="lazy" />
+    </div>
+
+    <p class="bloc-fort b2">Un projet en technique mixte, qui mélange la 2D, la 3D, le print et le scan afin de retranscrire le caractère des ingrédients, dans leurs détails les plus précis, ceux qui les rendent parfois étranges ou méconnaissables.</p>
+
+    <!-- Première vidéo -->
+    <div class="duo duo-droite b3">
+      <div class="part-video"><div class="cell cell-16-9">
+          <iframe src="https://www.youtube.com/embed/gZCSxaCuSHE" title="Autopsie sensorielle, premier film"
+            frameborder="0" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div></div>
+      <div class="part-image"><img src="images/mugler_2.webp" alt="Une feuille scannée sur fond noir" loading="lazy" /></div>
+    </div>
+
+    <!-- Ingrédients -->
+    <div class="full b4">
+      <img src="images/mugler_3.webp" alt="Huit ingrédients photographiés sur fond noir" loading="lazy" />
+    </div>
+
+    <p class="bloc-fort b5">À travers une radiographie des ingrédients et des transitions ultra rapides, chaque note est sculptée, assemblée, mise en tension.</p>
+
+    <!-- Deuxième vidéo -->
+    <div class="duo duo-gauche b6">
+      <div class="part-image"><img src="images/mugler_4.webp" alt="Un scan irisé de pétales" loading="lazy" /></div>
+      <div class="part-video"><div class="cell cell-16-9">
+          <iframe src="https://www.youtube.com/embed/4a0_yNDss70" title="Autopsie sensorielle, deuxième film"
+            frameborder="0" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div></div>
+    </div>
+
+    <p class="bloc-fort b7">Transformer une odeur invisible en onde de choc visuelle, comme un artisan qui révèle la structure cachée de sa matière.</p>
+
+    <!-- Photogrammes -->
+    <div class="full b8">
+      <img src="images/mugler_5.webp" alt="Photogrammes des trois films" loading="lazy" />
+    </div>
+
+    <!-- Troisième vidéo -->
+    <div class="cell cell-16-9 media-reduit b9">
+      <iframe src="https://www.youtube.com/embed/FAhvxv4vTRg" title="Autopsie sensorielle, troisième film"
+        frameborder="0" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+
+    <!-- Bandeau final -->
+    <div class="full b10">
+      <img src="images/mugler_6.webp" alt="Bandeau des ingrédients et des flacons" loading="lazy" />
+    </div>
+
+  </main>
+
   <div class="more-divider"></div>
   <div class="more-section">
     <p class="more-label">Autres projets</p>
@@ -522,33 +473,29 @@
   </div>
 
   <script>
-    // 3 projets tirés au hasard, jamais la page courante, jamais de doublon.
     (function () {
       var P = [
         {h:"titlesequence.html", i:"tampopo_cover.webp", n:"Title sequence - Tampopo"},
-        {h:"orsay.html", i:"orsay-still-2.webp", n:"L'aventure impressionniste - Mus\u00e9e d'Orsay"},
-        {h:"pmu_contenus_digitaux.html", i:"pmuplay_cover.webp", n:"PMUPLAY\u00ae - contenus digitaux"},
+        {h:"orsay.html", i:"orsay-still-2.webp", n:"L'aventure impressionniste - Musée d'Orsay"},
+        {h:"pmu_contenus_digitaux.html", i:"pmuplay_cover.webp", n:"PMUPLAY® - contenus digitaux"},
+        {h:"pmuavecvous.html", i:"pmuavecvous_cover.webp", n:"PMU avec vous - jeu responsable"},
         {h:"cgdd.html", i:"cgdd_cover_homepage.webp", n:"\u00c9tat de l\'environnement en France - CGDD"},
-        {h:"mugler.html", i:"mugler_cover.webp", n:"Les Exceptions \u2014 Mugler"},
+        {h:"mugler.html", i:"mugler_cover.webp", n:"Les Exceptions — Mugler"},
         {h:"humanappeal.html", i:"humanappeal-cover.webp", n:"Orphelins et enfants en contexte de crise - Human Appeal"},
         {h:"illustrations.html", i:"illustrations_cover.webp", n:"Illustrations"},
-        {h:"clubmed.html", i:"qapsule_cover.webp", n:"ClubMED\u00ae - PMU\u00ae"},
-        {h:"insee.html", i:"insee_cover.webp", n:"L'essentiel du PIB - INSEE"},
-        {h:"cdd.html", i:"cdd_cover.webp", n:"S\u00e9rie de vid\u00e9o - Caisse des D\u00e9p\u00f4ts"},
+        {h:"clubmed.html", i:"qapsule_cover.webp", n:"ClubMED® - PMU®"},
+        {h:"insee.html", i:"insee_cover_homepage.webp", n:"L'essentiel du PIB - INSEE"},
+        {h:"cdd.html", i:"cdd_cover.webp", n:"Série de vidéo - Caisse des Dépôts"},
         {h:"infographies.html", i:"infographies_cover.webp", n:"Infographie - Les Echos, Datagora..."},
         {h:"artisanat.html", i:"artisanat-5.webp", n:"Artisanats chinois"},
         {h:"aznavour.html", i:"aznavour_cover.webp", n:"Charles Aznavour - Universal Music France"}
       ];
       var ici = location.pathname.split('/').pop() || 'index.html';
       var pool = P.filter(function (p) { return p.h !== ici; });
-
-      // Mélange de Fisher-Yates : chaque tirage est équiprobable,
-      // et retirer les éléments au fur et à mesure exclut les doublons.
       for (var i = pool.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
       }
-
       document.getElementById('moreGrid').innerHTML = pool.slice(0, 3).map(function (p) {
         return '<a class="more-card" href="' + p.h + '">'
              +   '<div class="more-thumb">'
@@ -558,10 +505,7 @@
              + '</a>';
       }).join('');
     })();
-  </script>
 
-  <script>
-    // ── Hamburger ──
     function toggleMobile() {
       document.getElementById('mobileMenu').classList.toggle('open');
       document.getElementById('hamburger').classList.toggle('open');
@@ -570,45 +514,6 @@
       document.getElementById('mobileMenu').classList.remove('open');
       document.getElementById('hamburger').classList.remove('open');
     }
-
-    // ── Sticky gauche : arrêt quand la zone média se termine ──
-    // Quand le bas de .project-medias arrive au bas de .project-info,
-    // on retire le sticky pour que les deux colonnes scrollent ensemble
-    // vers la section More.
-    const info   = document.getElementById('projectInfo');
-    const medias = document.getElementById('projectMedias');
-    const navH   = parseFloat(getComputedStyle(document.documentElement)
-                    .getPropertyValue('--nav-h')) || 80;
-
-    function onScroll() {
-      // Sous 900px les colonnes sont empilees : aucun sticky, sinon le texte
-      // reste fige par-dessus les medias. On vide le style en ligne pour
-      // rendre la main a la feuille de style.
-      if (window.innerWidth <= 900) {
-        info.style.position = '';
-        info.style.top      = '';
-        return;
-      }
-
-      const infoH    = info.offsetHeight;
-      const mediasBottom = medias.getBoundingClientRect().bottom;
-      const infoBottom   = navH + infoH;
-
-      if (mediasBottom <= infoBottom) {
-        // La zone médias est arrivée à hauteur de la colonne texte :
-        // on passe le texte en position relative pour qu'il suive le scroll
-        info.style.position = 'relative';
-        info.style.top      = 'auto';
-      } else {
-        info.style.position = 'sticky';
-        info.style.top      = navH + 'px';
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-
   </script>
 
 </body>

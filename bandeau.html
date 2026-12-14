@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bandeau horizontal — Elodie Hu</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --white: #ffffff;
+      --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --nav-h: 80px;
+      --pad: 48px;
+      --marge: 8.35%;
+      --gap: 12px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px var(--pad);
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--black);
+    }
+    .nav-links { display: flex; gap: 58px; list-style: none; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════════════
+       BANDEAU HORIZONTAL AUTOMATIQUE
+
+       Défilement continu, aucune interaction
+       possible. Deux marges blanches fixes
+       encadrent la zone centrale visible.
+    ══════════════════════════════════════ */
+
+    .bandeau {
+      --bande-h: min(70vh, 660px);
+      --vitesse: 70;            /* pixels par seconde */
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .bandeau-piste {
+      display: flex;
+      align-items: center;
+      gap: var(--gap);
+      width: max-content;
+      padding-right: var(--gap);
+      animation: bandeau-defile linear infinite;
+      animation-duration: var(--duree, 60s);
+      will-change: transform;
+    }
+
+    @keyframes bandeau-defile {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .bandeau-item {
+      flex: 0 0 auto;
+      height: var(--bande-h);
+      background: #f2f2f2;
+      overflow: hidden;
+    }
+    .bandeau-item img,
+    .bandeau-item video {
+      height: 100%;
+      width: auto;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Marges blanches fixes de chaque côté */
+    .bandeau::before,
+    .bandeau::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: var(--marge);
+      background: var(--white);
+      z-index: 2;
+    }
+    .bandeau::before { left: 0; }
+    .bandeau::after  { right: 0; }
+
+    @media (max-width: 900px) {
+      .bandeau { --bande-h: 56vh; }
+      :root { --marge: 24px; }
+    }
+
+    /* Page de démonstration */
+    .demo-titre {
+      padding: calc(var(--nav-h) + 48px) var(--marge) 32px;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+    .demo-note {
+      padding: 64px var(--marge) 120px;
+      max-width: 34em;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">ELODIE HU</a>
+    <ul class="nav-links">
+      <li><a href="index.html#grid">Works</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <h1 class="demo-titre">Bandeau horizontal</h1>
+
+  <div class="bandeau" id="bandeau">
+    <div class="bandeau-piste" id="piste">
+      <!-- Série de médias. Elle est dupliquée par le script
+           pour que la boucle soit sans raccord. -->
+      <div class="bandeau-item"><img src="images/illu_1.webp" alt="Illustration, scène en largeur" /></div>
+      <div class="bandeau-item"><img src="images/illu_3.webp" alt="Illustration, composition verticale" /></div>
+      <div class="bandeau-item"><img src="images/illu_4.webp" alt="Illustration, bande panoramique" /></div>
+      <div class="bandeau-item"><img src="images/illu_6.webp" alt="Illustration, personnage debout" /></div>
+      <div class="bandeau-item"><img src="images/illu_7.webp" alt="Illustration, scène carrée" /></div>
+      <div class="bandeau-item"><img src="images/illu_8.webp" alt="Illustration, portrait vertical" /></div>
+      <div class="bandeau-item"><img src="images/illu_9.webp" alt="Illustration, frise horizontale" /></div>
+      <div class="bandeau-item"><img src="images/illu_10.webp" alt="Illustration, format portrait" /></div>
+      <div class="bandeau-item"><img src="images/illu_2.webp" alt="Illustration, scène en largeur" /></div>
+      <div class="bandeau-item"><img src="images/illu_5.webp" alt="Illustration, bande fine" /></div>
+    </div>
+  </div>
+
+  <p class="demo-note">
+    Le bandeau déroule seul, en continu. Les visuels gardent leurs proportions
+    d'origine, la hauteur est fixe. Deux marges blanches encadrent la zone
+    centrale où les médias sont visibles.
+  </p>
+
+<script>
+(function () {
+  var bandeau = document.getElementById('bandeau');
+  var piste   = document.getElementById('piste');
+
+  /* La série est doublée pour que l'animation reboucle sans saut */
+  var serie = piste.innerHTML;
+  piste.innerHTML = serie + serie;
+
+  /* Durée calculée depuis la largeur réelle, pour une vitesse
+     constante quel que soit le nombre de médias */
+  function regle() {
+    var v = parseFloat(getComputedStyle(bandeau).getPropertyValue('--vitesse')) || 70;
+    var d = (piste.scrollWidth / 2) / v;
+    piste.style.setProperty('--duree', d.toFixed(2) + 's');
+  }
+
+  /* On attend que les images soient mesurables */
+  var imgs = piste.querySelectorAll('img');
+  var reste = imgs.length;
+  if (!reste) regle();
+  imgs.forEach(function (im) {
+    if (im.complete) { if (--reste === 0) regle(); }
+    else im.addEventListener('load', function () { if (--reste === 0) regle(); });
+  });
+
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(regle, 150);
+  });
+})();
+</script>
+
+</body>
+</html>
