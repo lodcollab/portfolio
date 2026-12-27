@@ -206,7 +206,9 @@
     .apres-tete       { margin-top: 10.26vw !important; }
     .apres-video      { margin-top: 10.6vw !important; }
     .apres-texte      { margin-top: 10.8vw !important; }
-    .avant-storyboard { margin-top: 7.7vw !important; }
+    /* Le blanc au-dessus du bloc storyboard retire la hauteur du libellé
+       et son écart, pour que le blanc perçu soit le même des deux côtés. */
+    .avant-storyboard { margin-top: 9.37vw !important; }
     .apres-storyboard { margin-top: 11.35vw !important; }
 
     .libelle {
@@ -215,7 +217,6 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       text-align: center;
-      margin-top: 2.6vw !important;
     }
     .libelle + * { margin-top: 1.3vw !important; }
 
